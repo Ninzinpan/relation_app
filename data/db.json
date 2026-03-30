@@ -1,0 +1,48 @@
+{
+  "persons": [
+    {
+      "id": "person_001",
+      "name": "山田 太郎",
+      "photo": null,
+      "birthYear": 2003,
+      "occupation": "大学生",
+      "description": "サークルの先輩",
+      "customFields": [],
+      "relations": [
+        { "relationTypeId": "rel_father", "targetPersonId": "person_002" },
+        { "relationTypeId": "rel_lover", "targetPersonId": "person_003" }
+      ],
+      "createdAt": "2026-03-30T00:00:00.000Z"
+    },
+    {
+      "id": "person_002",
+      "name": "山田 たかし",
+      "photo": null,
+      "birthYear": 1975,
+      "occupation": "会社員",
+      "description": null,
+      "customFields": [],
+      "relations": [],
+      "createdAt": "2026-03-30T00:00:00.000Z"
+    },
+    {
+      "id": "person_003",
+      "name": "春岡 ねね",
+      "photo": null,
+      "birthYear": 2003,
+      "occupation": "大学生",
+      "description": null,
+      "customFields": [],
+      "relations": [],
+      "createdAt": "2026-03-30T00:00:00.000Z"
+    }
+  ],
+  "fieldDefinitions": [
+    { "id": "field_memo", "label": "メモ" }
+  ],
+  "relationTypes": [
+    { "id": "rel_father", "label": "父" },
+    { "id": "rel_lover", "label": "恋人" },
+    { "id": "rel_friend", "label": "友人" }
+  ]
+}
