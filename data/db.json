@@ -9,8 +9,18 @@
       "description": "サークルの先輩",
       "customFields": [],
       "relations": [
-        { "relationTypeId": "rel_father", "targetPersonId": "person_002" },
-        { "relationTypeId": "rel_lover", "targetPersonId": "person_003" }
+        {
+          "relationTypeId": "rel_father",
+          "targetPersonId": "person_002"
+        },
+        {
+          "relationTypeId": "rel_lover",
+          "targetPersonId": "person_003"
+        },
+        {
+          "relationTypeId": "rel_lover",
+          "targetPersonId": "person_002"
+        }
       ],
       "createdAt": "2026-03-30T00:00:00.000Z"
     },
@@ -28,21 +38,54 @@
     {
       "id": "person_003",
       "name": "春岡 ねね",
-      "photo": null,
+      "photo": "uploads/b271a31b-4e1e-41f4-97b2-0536b6aaeaa5.jpg",
       "birthYear": 2003,
       "occupation": "大学生",
-      "description": null,
+      "description": "15歳の時にセックスした",
+      "customFields": [
+        {
+          "fieldId": "field_memo",
+          "value": "ww"
+        }
+      ],
+      "relations": [
+        {
+          "relationTypeId": "rel_lover",
+          "targetPersonId": "person_001"
+        }
+      ],
+      "createdAt": "2026-03-30T00:00:00.000Z"
+    },
+    {
+      "id": "81199b5c-d9b0-4912-a2dc-3c633756bb1e",
+      "name": "かみ",
+      "photo": "uploads/f72d886a-7021-40a7-a2d4-bb5d1eb7c22e.png",
+      "birthYear": 1990,
+      "occupation": "ごみ",
+      "description": "あ",
       "customFields": [],
       "relations": [],
-      "createdAt": "2026-03-30T00:00:00.000Z"
+      "createdAt": "2026-04-01T14:15:19.800Z"
     }
   ],
   "fieldDefinitions": [
-    { "id": "field_memo", "label": "メモ" }
+    {
+      "id": "field_memo",
+      "label": "メモ"
+    }
   ],
   "relationTypes": [
-    { "id": "rel_father", "label": "父" },
-    { "id": "rel_lover", "label": "恋人" },
-    { "id": "rel_friend", "label": "友人" }
+    {
+      "id": "rel_father",
+      "label": "父"
+    },
+    {
+      "id": "rel_lover",
+      "label": "恋人"
+    },
+    {
+      "id": "rel_friend",
+      "label": "友人"
+    }
   ]
 }

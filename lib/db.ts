@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { Database, Person } from "./types";
+import { Database, Person, RelationType } from "./types";
 
 const DB_PATH = path.join(process.cwd(), "data", "db.json");
 
@@ -28,6 +28,15 @@ export function createPerson(person: Person): Person {
   return person;
 }
 
+export function updatePerson(id: string, patch: Partial<Person>): Person | null {
+  const db = readDb();
+  const index = db.persons.findIndex((p) => p.id === id);
+  if (index === -1) return null;
+  db.persons[index] = { ...db.persons[index], ...patch };
+  writeDb(db);
+  return db.persons[index];
+}
+
 export function deletePerson(id: string): boolean {
   const db = readDb();
   const index = db.persons.findIndex((p) => p.id === id);
@@ -35,4 +44,11 @@ export function deletePerson(id: string): boolean {
   db.persons.splice(index, 1);
   writeDb(db);
   return true;
+}
+
+export function addRelationType(relationType: RelationType): RelationType {
+  const db = readDb();
+  db.relationTypes.push(relationType);
+  writeDb(db);
+  return relationType;
 }

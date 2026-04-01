@@ -1,17 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Person } from "@/lib/types";
+import { Person, FieldDefinition } from "@/lib/types";
 import PersonCard from "@/components/PersonCard";
+import AddPersonModal from "@/components/AddPersonModal";
 
 export default function Home() {
   const [persons, setPersons] = useState<Person[]>([]);
   const [search, setSearch] = useState("");
+  const [showAddPerson, setShowAddPerson] = useState(false);
+  const [fieldDefinitions, setFieldDefinitions] = useState<FieldDefinition[]>([]);
 
   useEffect(() => {
     fetch("/api/persons")
       .then((r) => r.json())
       .then(setPersons);
+    fetch("/api/meta")
+      .then((r) => r.json())
+      .then((data) => setFieldDefinitions(data.fieldDefinitions));
   }, []);
 
   const handleDelete = async (id: string) => {
@@ -28,7 +34,7 @@ export default function Home() {
           <h1 className="text-2xl font-bold text-gray-900">人間関係データベース</h1>
           <button
             className="px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors"
-            onClick={() => alert("新規作成はフェーズ2で実装予定です")}
+            onClick={() => setShowAddPerson(true)}
           >
             ＋ 新規作成
           </button>
@@ -52,6 +58,13 @@ export default function Home() {
           </div>
         )}
       </div>
+
+      {showAddPerson && (
+        <AddPersonModal
+          fieldDefinitions={fieldDefinitions}
+          onClose={() => setShowAddPerson(false)}
+        />
+      )}
     </main>
   );
 }
